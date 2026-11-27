@@ -51,6 +51,7 @@ stonefish_coral_reef/
 │   └── textures/sand.png
 ├── config/reef_layout.json        ← single source of truth (all placements)
 ├── tools/build_scenario.py        ← build/merge/check scenarios
+├── tools/make_lods.py             ← regenerate terrain LOD1 visuals (Python)
 ├── tools/make_collision_meshes.py ← regenerate *_phy.obj from visual meshes (Blender)
 └── docs/preview_*.png
 ```
@@ -116,6 +117,8 @@ python3 tools/build_scenario.py merge \
 | `--scale K` | Scale reef about seabed reference (0, 0, 15) | `--scale 0.5` gives 30×30 m with half-size corals |
 | `--num-corals N` | Keep N largest (below 111) or add extras (above) | `--num-corals 60` or `--num-corals 150` |
 | `--lowpoly` | Lightweight visuals (corals use collision mesh) | good for weak GPUs |
+| `--lod {original,lod1}` | Select seabed and rock visual meshes; default `lod1` | `--lod original` restores full terrain detail |
+| `--particles` / `--no-particles` | Enable or disable ocean particles; default off | `--particles` for dataset realism |
 | `--zone reef_mound` | Only the dense reef | skip scattered patch corals |
 | `--no-corals` | Only terrain | exclude all corals |
 | `--seed N` | RNG seed for extra coral placement | `--seed 42` |
@@ -157,6 +160,66 @@ Mapping: a mesh-authoring point `(x, y, z)` becomes NED `(x, −y, 15 − z)`.
 ---
 
 ## Performance Tuning
+
+### Terrain LOD and Ocean Particles
+
+`standalone`, `fragment`, and `merge` use `--lod lod1` by default. This selects
+`seabed_lod1.obj` and `rocks_lod1.obj` for terrain visuals. Physical meshes,
+placements, scales, and coral mesh selection are unchanged. Use `--lod original`
+to restore the original terrain visuals.
+
+Ocean particles are disabled by default. Use `--particles` to enable them, for
+example when generating datasets with marine snow. `--no-particles` explicitly
+selects the default. `standalone` writes this setting into its ocean; `merge`
+updates or adds the particle setting in an existing local `environment/ocean`.
+It does not create an ocean or modify included files. A `fragment` defines no
+environment, so its particle flags have no effect; set particles in the host scenario.
+
+```bash
+python3 tools/build_scenario.py standalone -o scenarios/coral_reef_world.scn
+python3 tools/build_scenario.py standalone -o dataset_world.scn --lowpoly --particles
+python3 tools/build_scenario.py standalone -o original_world.scn --lod original --particles
+```
+
+The shipped `coral_reef_world_lowpoly.scn` is the standalone world generated with
+`--lowpoly`: all 111 corals use their existing `*_phy.obj` meshes as visuals.
+This option is independent of terrain LOD and remains opt-in. It overlaps with
+the coral rendering reduction already used by rovio_sim, so no additional coral
+simplification is applied here. The full-detail world and fragment retain their
+original coral visuals. All three shipped scenarios use terrain LOD1; both
+standalone worlds disable particles.
+
+In rovio_sim on an RTX 3060, the combined rendering changes increased the two
+camera image rates from 4.6/3.7 to 7.2/7.1 images/s, with 960×540 cameras in the
+optimized configuration. This is the reported integration measurement, not an
+isolated terrain benchmark or a measurement from this repository. These scenarios
+define no cameras; vehicle and camera definitions are supplied by the integrating
+application. Camera resolution is therefore left to rovio_sim. The launch window
+dimensions shown above are unrelated to camera sensor resolution.
+
+### Regenerate Terrain LOD1
+
+The terrain originals were verified byte-for-byte against the rovio_sim sources
+using SHA-256 before copying its LOD1 assets. `data/coral_reef/lod_report.json`
+records source and output hashes, triangle counts, attribute counts, and sampled
+surface errors. The seabed is reduced from 115,200 to 19,999 faces (20,000 target),
+with a sampled mean surface error of 0.00548 m. Rocks are reduced from 3,520 to
+880 faces, with a sampled mean error of 0.0457 m. These deterministic bidirectional
+surface samples are approximate distances, not bounds on maximum error.
+
+Run the tool in a Python environment containing `numpy`, `scipy`, `trimesh`, and
+`fast-simplification`:
+
+```bash
+python3 tools/make_lods.py
+```
+
+`--root PATH` selects an alternative coral reef data directory. The tool writes
+only the two terrain LOD1 meshes and `lod_report.json`; originals, physics meshes,
+and corals are not modified. Seabed UVs are reconstructed from the original planar
+chart. Normals are recomputed from the simplified geometry with a 75 degree crease
+angle. Material runs are processed independently. Output hashes can vary with
+dependency versions, so review the report and appearance after regeneration.
 
 ### For Weak or Integrated GPUs
 Use `--lowpoly` to render corals using their collision meshes:

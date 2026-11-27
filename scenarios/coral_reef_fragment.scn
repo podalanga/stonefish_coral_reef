@@ -4,7 +4,7 @@
      Mesh/texture paths are prefixed with 'coral_reef/' (resolved against the Stonefish data directory
      unless absolute / $(find ...)). Suggested vehicle spawn xyz = -24.0 24.0 10.0 -->
 <scenario>
-	<!-- Requires materials ReefRock and ReefCoral in the including scenario. See CLAUDE.md. -->
+	<!-- Requires materials ReefRock and ReefCoral in the including scenario. See README.md. -->
 	<looks>
 		<look name="reef_sand" rgb="1.0 1.0 1.0" roughness="0.95" texture="coral_reef/textures/sand.png"/>
 		<look name="reef_rock" rgb="0.35 0.33 0.3" roughness="0.9"/>
@@ -47,7 +47,7 @@
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 		</physical>
 		<visual>
-			<mesh filename="coral_reef/meshes/terrain/seabed.obj" scale="1.0"/>
+			<mesh filename="coral_reef/meshes/terrain/seabed_lod1.obj" scale="1.0"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 		</visual>
 		<material name="ReefRock"/>
@@ -60,7 +60,7 @@
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 		</physical>
 		<visual>
-			<mesh filename="coral_reef/meshes/terrain/rocks.obj" scale="1.0"/>
+			<mesh filename="coral_reef/meshes/terrain/rocks_lod1.obj" scale="1.0"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 		</visual>
 		<material name="ReefRock"/>

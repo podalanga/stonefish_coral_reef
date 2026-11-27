@@ -1,0 +1,36 @@
+[
+  {
+    "source": "meshes/terrain/rocks.obj",
+    "output": "meshes/terrain/rocks_lod1.obj",
+    "source_sha256": "61bc74d1dba5505eae0299f65d71b9d498e386b4771147ab4f973d220552da46",
+    "output_sha256": "5c238bfdb30efa0c90817ee9b586a86635f481bbbfd0e16ce3effa41993de2de",
+    "original_faces": 3520,
+    "target_faces": 880,
+    "faces": 880,
+    "original_bytes": 212487,
+    "bytes": 92480,
+    "uv_count": 0,
+    "normal_count": 1237,
+    "sample_mean_m": 0.045733987421140924,
+    "sample_max_m": 0.31597855541314573,
+    "bbox_diagonal_m": 68.89192604128098,
+    "sample_max_relative": 0.004586583269914781
+  },
+  {
+    "source": "meshes/terrain/seabed.obj",
+    "output": "meshes/terrain/seabed_lod1.obj",
+    "source_sha256": "d27c541cfb3201748cc65f823bac706221f518af591685a2c36395b2c734ddd8",
+    "output_sha256": "def6f54154552f7570340ae43b73d86b369723b979ebbe1c6023a63b8ec16c13",
+    "original_faces": 115200,
+    "target_faces": 20000,
+    "faces": 19999,
+    "original_bytes": 10791596,
+    "bytes": 1959617,
+    "uv_count": 10155,
+    "normal_count": 10155,
+    "sample_mean_m": 0.005480928596253674,
+    "sample_max_m": 0.03914238931742424,
+    "bbox_diagonal_m": 84.99714418775372,
+    "sample_max_relative": 0.0004605141701109509
+  }
+]

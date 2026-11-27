@@ -9,7 +9,7 @@
 		<ocean>
 			<water density="1025.0" jerlov="0.2"/>
 			<waves height="0.0"/>
-			<particles enabled="true"/>
+			<particles enabled="false"/>
 			<current type="uniform">
 				<velocity xyz="0.0 0.0 0.0"/>
 			</current>
@@ -65,7 +65,7 @@
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 		</physical>
 		<visual>
-			<mesh filename="coral_reef/meshes/terrain/seabed.obj" scale="1.0"/>
+			<mesh filename="coral_reef/meshes/terrain/seabed_lod1.obj" scale="1.0"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 		</visual>
 		<material name="ReefRock"/>
@@ -78,7 +78,7 @@
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 		</physical>
 		<visual>
-			<mesh filename="coral_reef/meshes/terrain/rocks.obj" scale="1.0"/>
+			<mesh filename="coral_reef/meshes/terrain/rocks_lod1.obj" scale="1.0"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 		</visual>
 		<material name="ReefRock"/>
